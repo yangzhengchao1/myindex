@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给我最爱的小宝 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 浪漫渐变背景 */
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "微软雅黑", sans-serif;
+            overflow: hidden;
+        }
+
+        /* 主容器 */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 42px;
+            color: #ff4d6d;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255,77,109,0.3);
+            opacity: 0;
+        }
+
+        /* 表白文字 */
+        .love-text {
+            font-size: 24px;
+            color: #5a3553;
+            line-height: 1.8;
+            margin: 20px 0;
+            opacity: 0;
+            max-width: 600px;
+        }
+
+        /* 心动按钮 */
+        .btn {
+            padding: 12px 30px;
+            font-size: 20px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255,77,109,0.4);
+            opacity: 0;
+        }
+
+        .btn:hover {
+            transform: scale(1.1);
+            background: #ff2a4e;
+        }
+
+        /* 爱心飘落动画 */
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ff4d6d;
+            transform: rotate(-45deg);
+            animation: float 6s linear infinite;
+            z-index: 1;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            width: 25px;
+            height: 25px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart::before { top: -12px; left: 0; }
+        .heart::after { top: 0; left: 12px; }
+
+        @keyframes float {
+            0% { opacity: 1; transform: rotate(-45deg) translateY(0) translateX(0); }
+            100% { opacity: 0; transform: rotate(-45deg) translateY(-800px) translateX(100px); }
+        }
+
+        /* 全屏高清花海惊喜页面 */
+        .surprise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url("https://images.unsplash.com/photo-1519539687277-61a5410327e2?q=80&w=2070&auto=format") no-repeat center;
+            background-size: cover !important;
+            background-position: center !important;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* 惊喜文字样式 */
+        .surprise-text {
+            font-size: 60px;
+            color: #ffffff;
+            font-weight: bold;
+            text-shadow: 0 0 25px #ff4d6d, 0 0 35px rgba(255,77,109,0.8);
+            line-height: 1.8;
+            padding: 30px;
+            z-index: 10000;
+        }
+
+        /* 🔥 花朵硬件加速，丝滑不卡顿 */
+        .flower {
+            position: absolute;
+            top: 0;
+            animation: flowerFall 4s ease-out forwards;
+            z-index: 99999;
+            user-select: none;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        /* 流畅动画关键帧 */
+        @keyframes flowerFall {
+            0% { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(100vh) rotate(720deg); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 爱心容器 -->
+    <div id="hearts"></div>
+
+    <!-- 表白内容 -->
+    <div class="container" id="mainContent">
+        <h1 class="title" id="title"></h1>
+        <p class="love-text" id="text"></p>
+        <button class="btn" id="btn">点击接收我的爱意 ❤️</button>
+    </div>
+
+    <!-- 全屏花海惊喜页面 -->
+    <div class="surprise" id="surprise">
+        <div class="surprise-text">
+            生日快乐My girl ❤️<br>
+            期待有时间陪你去花海
+        </div>
+    </div>
+
+    <script>
+        // 逐字打印文字函数
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.style.opacity = 1;
+            function typing() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typing, speed);
+                }
+            }
+            typing();
+        }
+
+        // 1. 先打印标题
+        const title = document.getElementById('title');
+        typeWriter(title, "❤️ 致我最爱的小宝 ❤️", 150);
+
+        // 2. 延迟打印表白情话
+        setTimeout(() => {
+            const text = document.getElementById('text');
+            typeWriter(text, "世界这么大，偏偏遇见你。\n人这一生会犯很多错，可我不想错过你，也不想把你让给别人。\n闪亮如星，遥之千里。你的灵眸，在我心中。\n你的手好小，包在我手里刚刚好，\n三餐四季，山川湖海\n我想牵着你的手", 80);
+        }, 2000);
+
+        // 3. 延迟显示按钮
+        setTimeout(() => {
+            const btn = document.getElementById('btn');
+            btn.style.opacity = 1;
+        }, 6000);
+
+        // 爱心飘落效果
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.width = Math.random() * 15 + 10 + 'px';
+            heart.style.height = Math.random() * 15 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // 🔥 修改完成：7种花朵 + 每种3朵 = 总计21朵繁花
+        function createBatchFlowers() {
+            // 7种高颜值花朵
+            const flowerTypes = ['🌹', '🌷', '🌸', '🌼', '🪻', '💐', '🥀'];
+            // 每种生成3朵
+            for (let type of flowerTypes) {
+                for (let i = 0; i < 3; i++) {
+                    const flower = document.createElement('div');
+                    flower.classList.add('flower');
+                    flower.innerHTML = type;
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.fontSize = Math.random() * 25 + 20 + 'px';
+                    flower.style.animationDuration = Math.random() * 2 + 3 + 's';
+                    document.body.appendChild(flower);
+                    setTimeout(() => { flower.remove(); }, 4000);
+                }
+            }
+        }
+
+        // 🔥 点击后：清空原页面 + 全屏花海 + 21朵花批量同步飘落
+        document.getElementById('btn').onclick = function() {
+            // 清空所有原有内容
+            document.getElementById('mainContent').remove();
+            document.getElementById('hearts').remove();
+            // 显示全屏花海
+            document.getElementById('surprise').style.display = 'flex';
+            // 持续批量生成21朵花，满屏繁花
+            setInterval(createBatchFlowers, 200);
+        }
+    </script>
+</body>
+</html>
